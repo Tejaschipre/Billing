@@ -4,85 +4,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simple Billing System</title>
+<title>Simple Billing App</title>
 
 <style>
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
     font-family: Arial, sans-serif;
 }
 
 body {
-    background: #f4f6fb;
+    margin: 0;
+    background: #f3f5fa;
     color: #172033;
 }
 
 header {
-    background: #252d45;
+    background: #292d48;
     color: white;
     padding: 22px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-header h2 {
-    font-size: 25px;
 }
 
 .container {
-    width: 92%;
-    max-width: 1400px;
-    margin: 25px auto;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 15px;
 }
 
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 25px;
-}
-
-.stat-card, .card {
+.card {
     background: white;
-    padding: 22px;
+    padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 3px 15px rgba(0,0,0,.05);
+    margin-bottom: 22px;
+    box-shadow: 0 3px 15px #00000008;
 }
 
-.stat-card p {
-    color: #777;
-    margin-bottom: 10px;
+h2, h3 {
+    margin-top: 0;
 }
 
-.stat-card h2 {
-    color: #5141a3;
-}
-
-.main {
+.form-row {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 22px;
-    align-items: start;
-}
-
-.card h3 {
-    margin-bottom: 20px;
-}
-
-.form-group {
-    margin-bottom: 15px;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    align-items: end;
 }
 
 label {
     display: block;
-    font-size: 14px;
     font-weight: bold;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
+    font-size: 14px;
 }
 
 input, select {
@@ -90,198 +61,115 @@ input, select {
     padding: 12px;
     border: 1px solid #ddd;
     border-radius: 7px;
-    outline: none;
     font-size: 15px;
     background: white;
 }
 
-input:focus, select:focus {
-    border-color: #5141a3;
-}
-
 button {
-    padding: 11px 16px;
     border: none;
+    padding: 12px 18px;
     border-radius: 7px;
     cursor: pointer;
-    font-size: 14px;
     font-weight: bold;
+    font-size: 14px;
 }
 
-.primary {
+.add-btn {
     background: #5141a3;
     color: white;
+    width: 100%;
 }
 
-.success {
+.print-btn {
     background: #16865b;
     color: white;
 }
 
-.danger {
-    background: #ffe9e9;
-    color: #d32f2f;
-}
-
-.secondary {
-    background: #edf0f6;
+.clear-btn {
+    background: #eee;
     color: #333;
 }
 
-.full {
-    width: 100%;
+.delete-btn {
+    background: #ffe5e5;
+    color: red;
+    padding: 7px 10px;
 }
 
-button:hover {
-    opacity: .88;
-}
-
-.product-list {
-    margin-top: 22px;
-}
-
-.product-item {
-    padding: 13px;
-    border: 1px solid #eee;
-    border-radius: 8px;
+.info {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-
-.product-item strong {
-    display: block;
-    margin-bottom: 5px;
-}
-
-.product-item small {
-    color: #5141a3;
-}
-
-.actions {
-    display: flex;
-    gap: 5px;
-}
-
-.actions button {
-    padding: 7px 10px;
+    gap: 15px;
+    margin-bottom: 20px;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 15px;
-    min-width: 450px;
+    min-width: 550px;
 }
 
 th, td {
-    padding: 12px 8px;
-    text-align: left;
+    padding: 14px 10px;
     border-bottom: 1px solid #eee;
-    font-size: 14px;
+    text-align: left;
 }
 
 th {
-    background: #f5f6fa;
+    background: #f5f5fa;
 }
 
 .table-wrapper {
     overflow-x: auto;
 }
 
-.qty-control {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
-
-.qty-control button {
-    padding: 5px 9px;
-    background: #edf0f6;
-}
-
-.remove {
-    background: #ffe9e9;
-    color: red;
-    padding: 7px;
-}
-
-.empty {
-    text-align: center;
-    color: #888;
-    padding: 35px 10px;
-}
-
-.total-section {
-    margin-top: 20px;
-    background: #f6f7fb;
-    padding: 18px;
+.total-box {
+    background: #f5f6fb;
+    padding: 20px;
     border-radius: 9px;
+    margin-top: 20px;
+    text-align: right;
 }
 
-.total-row {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 12px;
-}
-
-.grand-total {
-    font-size: 23px;
-    font-weight: bold;
+.total-box h2 {
     color: #16865b;
-    border-top: 1px solid #ddd;
-    padding-top: 13px;
+    margin: 8px 0 0;
 }
 
-.bill-buttons {
+.buttons {
     display: flex;
-    gap: 10px;
+    gap: 12px;
     margin-top: 20px;
 }
 
-.bill-buttons button {
+.buttons button {
     flex: 1;
 }
 
-.invoice {
-    display: none;
+.empty {
+    padding: 30px;
+    text-align: center;
+    color: #888;
 }
 
-@media(max-width: 850px) {
-    .main {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media(max-width: 550px) {
-    .stats {
+@media(max-width:650px) {
+    .form-row {
         grid-template-columns: 1fr;
     }
 
-    header {
-        padding: 18px;
-    }
-
-    .bill-buttons {
+    .info {
         flex-direction: column;
     }
 
-    .container {
-        width: 95%;
+    .buttons {
+        flex-direction: column;
     }
 }
 
-/* PRINT SETTINGS */
 @media print {
     @page {
         size: A4;
         margin: 12mm;
-    }
-
-    body {
-        background: white;
     }
 
     body * {
@@ -298,18 +186,15 @@ th {
         top: 0;
         left: 0;
         width: 100%;
-        padding: 0;
-        color: black;
     }
 
     #invoice table {
         min-width: 0;
     }
+}
 
-    #invoice th, #invoice td {
-        color: black;
-        border: 1px solid #ccc;
-    }
+#invoice {
+    display: none;
 }
 </style>
 </head>
@@ -318,172 +203,136 @@ th {
 
 <header>
     <h2>My Store - Billing System</h2>
-    <strong id="headerBill">Bill #1001</strong>
 </header>
 
 <div class="container">
 
-    <!-- DASHBOARD -->
-    <div class="stats">
-        <div class="stat-card">
-            <p>Total Products</p>
-            <h2 id="productCount">0</h2>
-        </div>
+    <div class="card">
+        <h2>Create New Bill</h2>
 
-        <div class="stat-card">
-            <p>Items in Cart</p>
-            <h2 id="cartCount">0</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Bill Amount</p>
-            <h2 id="dashboardTotal">₹0.00</h2>
-        </div>
-    </div>
-
-    <div class="main">
-
-        <!-- PRODUCT MANAGEMENT -->
-        <div class="card">
-            <h3>Product Management</h3>
-
-            <div class="form-group">
-                <label>Product Name</label>
-                <input type="text" id="productName"
-                       placeholder="Enter product name">
+        <div class="info">
+            <div>
+                <label>Bill Number</label>
+                <strong id="billNumber">1001</strong>
             </div>
 
-            <div class="form-group">
-                <label>Product Price (₹)</label>
-                <input type="number" id="productPrice"
-                       placeholder="Enter price" min="0" step="0.01">
-            </div>
-
-            <button class="primary full" onclick="saveProduct()"
-                    id="saveButton">
-                + Add Product
-            </button>
-
-            <div class="product-list">
-                <h3>Available Products</h3>
-                <div id="productList"></div>
+            <div>
+                <label>Date</label>
+                <strong id="date"></strong>
             </div>
         </div>
 
-        <!-- BILLING -->
-        <div class="card">
-            <h3>Create New Bill</h3>
+        <div style="margin-bottom:20px;">
+            <label>Customer Name</label>
+            <input type="text" id="customer" placeholder="Enter customer name">
+        </div>
 
-            <div class="form-group">
-                <label>Customer Name</label>
-                <input type="text" id="customerName"
-                       placeholder="Enter customer name">
-            </div>
+        <div class="form-row">
 
-            <div class="form-group">
+            <div>
                 <label>Select Product</label>
-                <select id="selectedProduct">
+                <select id="product" onchange="showPrice()">
                     <option value="">Select Product</option>
                 </select>
             </div>
 
-            <div class="form-group">
-                <label>Quantity</label>
-                <input type="number" id="quantity" value="1" min="1">
+            <div>
+                <label>Price (₹)</label>
+                <input type="text" id="price" readonly placeholder="0.00">
             </div>
 
-            <button class="primary full" onclick="addToCart()">
-                + Add to Bill
+            <div>
+                <label>Quantity</label>
+                <input type="number" id="quantity" min="1" value="1">
+            </div>
+
+        </div>
+
+        <button class="add-btn" style="margin-top:18px;"
+                onclick="addItem()">
+            + Add to Bill
+        </button>
+    </div>
+
+    <div class="card">
+
+        <h3>Bill Details</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sl No.</th>
+                        <th>Product Name</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="billItems"></tbody>
+            </table>
+        </div>
+
+        <div id="empty" class="empty">
+            No products added. Select a product to start billing.
+        </div>
+
+        <div class="total-box">
+            <span>Total Amount</span>
+            <h2 id="total">₹0.00</h2>
+        </div>
+
+        <div class="buttons">
+            <button class="print-btn" onclick="printBill()">
+                🖨 Generate & Print Bill
             </button>
 
-            <h3 style="margin-top:25px;">Billing Items</h3>
-
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Product</th>
-                            <th>Price</th>
-                            <th>Qty</th>
-                            <th>Total</th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody id="cartList"></tbody>
-                </table>
-            </div>
-
-            <div id="emptyCart" class="empty">
-                No products added to bill
-            </div>
-
-            <div class="total-section">
-                <div class="total-row">
-                    <span>Subtotal</span>
-                    <strong id="subtotal">₹0.00</strong>
-                </div>
-
-                <div class="total-row grand-total">
-                    <span>Grand Total</span>
-                    <span id="grandTotal">₹0.00</span>
-                </div>
-            </div>
-
-            <div class="bill-buttons">
-                <button class="success" onclick="printBill()">
-                    🖨 Generate & Print
-                </button>
-
-                <button class="secondary" onclick="newBill()">
-                    New Bill
-                </button>
-            </div>
+            <button class="clear-btn" onclick="newBill()">
+                New Bill
+            </button>
         </div>
 
     </div>
 
-    <!-- PRINTABLE INVOICE -->
-    <div id="invoice" class="invoice">
+    <!-- PRINT INVOICE -->
 
-        <div style="text-align:center;margin-bottom:25px;">
-            <h1 id="storeTitle">MY STORE</h1>
-            <p id="storeAddress">Your Store Address</p>
-            <p id="storePhone">Contact Number</p>
-            <h2 style="margin-top:15px;">CUSTOMER BILL</h2>
+    <div id="invoice">
+
+        <div style="text-align:center;">
+            <h1>MY STORE</h1>
+            <p>Your Store Address</p>
+            <p>Contact Number</p>
+            <h2>INVOICE</h2>
         </div>
 
         <hr>
 
-        <div style="display:flex;justify-content:space-between;
-                    margin:20px 0;gap:10px;">
-            <div>
-                <p><b>Bill No:</b> <span id="invoiceBillNo"></span></p>
-                <p><b>Customer:</b> <span id="invoiceCustomer"></span></p>
-            </div>
-
-            <p><b>Date:</b> <span id="invoiceDate"></span></p>
-        </div>
+        <p>Bill Number: <strong id="printBillNo"></strong></p>
+        <p>Customer: <strong id="printCustomer"></strong></p>
+        <p>Date: <strong id="printDate"></strong></p>
 
         <table>
             <thead>
                 <tr>
-                    <th>Product Name</th>
+                    <th>Sl No.</th>
+                    <th>Product</th>
                     <th>Price</th>
-                    <th>Quantity</th>
+                    <th>Qty</th>
                     <th>Amount</th>
                 </tr>
             </thead>
-
-            <tbody id="invoiceItems"></tbody>
+            <tbody id="printItems"></tbody>
         </table>
 
-        <div style="text-align:right;margin-top:25px;">
-            <h2>Grand Total: <span id="invoiceTotal"></span></h2>
-        </div>
+        <h2 style="text-align:right;">
+            Grand Total: <span id="printTotal"></span>
+        </h2>
 
-        <div style="text-align:center;margin-top:60px;">
-            <h3>Thank You! Visit Again.</h3>
-        </div>
+        <h3 style="text-align:center;margin-top:50px;">
+            Thank You! Visit Again.
+        </h3>
 
     </div>
 
@@ -491,160 +340,70 @@ th {
 
 <script>
 
-// STORAGE
-let products = JSON.parse(
-    localStorage.getItem("products") || "[]"
-);
+// ==================================
+// PRODUCTS - ADD YOUR PRODUCTS HERE
+// ==================================
 
-let billNumber = Number(
-    localStorage.getItem("billNumber") || 1001
-);
+const products = [
+    { id: 1, name: "Rice 1kg", price: 60 },
+    { id: 2, name: "Sugar 1kg", price: 45 },
+    { id: 3, name: "Cooking Oil", price: 150 },
+    { id: 4, name: "Wheat Flour", price: 55 },
+    { id: 5, name: "Milk 1L", price: 30 },
+    { id: 6, name: "Tea Powder", price: 120 }
+];
+
+// ==================================
 
 let cart = [];
-let editingId = null;
+let billNo = 1001;
 
-// CURRENCY
-function money(amount) {
-    return "₹" + Number(amount).toFixed(2);
-}
+const productSelect = document.getElementById("product");
 
-// SAVE PRODUCTS
-function persistProducts() {
-    localStorage.setItem("products", JSON.stringify(products));
-}
+// Load products into dropdown
+function loadProducts() {
 
-// DISPLAY PRODUCTS
-function displayProducts() {
-
-    const list = document.getElementById("productList");
-    const select = document.getElementById("selectedProduct");
-
-    list.innerHTML = "";
-    select.innerHTML = '<option value="">Select Product</option>';
-
-    products.forEach(product => {
-
-        list.innerHTML += `
-            <div class="product-item">
-                <div>
-                    <strong>${escapeHTML(product.name)}</strong>
-                    <small>${money(product.price)}</small>
-                </div>
-
-                <div class="actions">
-                    <button class="secondary"
-                        onclick="editProduct(${product.id})">Edit</button>
-
-                    <button class="danger"
-                        onclick="deleteProduct(${product.id})">Delete</button>
-                </div>
-            </div>
-        `;
+    products.forEach(item => {
 
         const option = document.createElement("option");
-        option.value = product.id;
-        option.textContent = `${product.name} - ${money(product.price)}`;
-        select.appendChild(option);
+
+        option.value = item.id;
+        option.textContent = item.name;
+
+        productSelect.appendChild(option);
+
     });
 
-    document.getElementById("productCount").textContent = products.length;
 }
 
-// BASIC HTML ESCAPING
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-}
+// Display selected product price
+function showPrice() {
 
-// ADD / UPDATE PRODUCT
-function saveProduct() {
-
-    const name = document.getElementById("productName").value.trim();
-    const priceValue = document.getElementById("productPrice").value;
-    const price = Number(priceValue);
-
-    if (!name || priceValue === "" || !Number.isFinite(price) || price < 0) {
-        alert("Enter valid product name and price");
-        return;
-    }
-
-    if (editingId !== null) {
-
-        products = products.map(p =>
-            p.id === editingId
-                ? { ...p, name, price }
-                : p
-        );
-
-        // Update the price/name in existing cart items too
-        cart = cart.map(item =>
-            item.id === editingId
-                ? { ...item, name, price }
-                : item
-        );
-
-        editingId = null;
-
-        document.getElementById("saveButton").textContent = "+ Add Product";
-
-    } else {
-
-        products.push({
-            id: Date.now(),
-            name,
-            price
-        });
-    }
-
-    document.getElementById("productName").value = "";
-    document.getElementById("productPrice").value = "";
-
-    persistProducts();
-    displayProducts();
-    displayCart();
-}
-
-// EDIT PRODUCT
-function editProduct(id) {
+    const id = Number(productSelect.value);
 
     const product = products.find(p => p.id === id);
 
-    document.getElementById("productName").value = product.name;
-    document.getElementById("productPrice").value = product.price;
+    document.getElementById("price").value =
+        product ? product.price.toFixed(2) : "";
 
-    editingId = id;
-
-    document.getElementById("saveButton").textContent = "Update Product";
 }
 
-// DELETE PRODUCT
-function deleteProduct(id) {
+// Add product to bill
+function addItem() {
 
-    if (!confirm("Delete this product?")) return;
+    const id = Number(productSelect.value);
 
-    products = products.filter(p => p.id !== id);
-    cart = cart.filter(item => item.id !== id);
-
-    persistProducts();
-    displayProducts();
-    displayCart();
-}
-
-// ADD TO BILL
-function addToCart() {
-
-    const id = Number(document.getElementById("selectedProduct").value);
     const qty = Number(document.getElementById("quantity").value);
 
     const product = products.find(p => p.id === id);
 
-    if (!product || !Number.isInteger(qty) || qty < 1) {
-        alert("Select product and enter a valid quantity");
+    if (!product) {
+        alert("Please select a product");
+        return;
+    }
+
+    if (!Number.isInteger(qty) || qty < 1) {
+        alert("Enter a valid quantity");
         return;
     }
 
@@ -659,157 +418,152 @@ function addToCart() {
         });
     }
 
-    document.getElementById("selectedProduct").value = "";
+    productSelect.value = "";
+    document.getElementById("price").value = "";
     document.getElementById("quantity").value = 1;
 
-    displayCart();
+    displayBill();
+
 }
 
-// UPDATE QUANTITY
-function updateQuantity(id, amount) {
-
-    const item = cart.find(p => p.id === id);
-
-    if (!item) return;
-
-    item.quantity += amount;
-
-    if (item.quantity <= 0) {
-        cart = cart.filter(p => p.id !== id);
-    }
-
-    displayCart();
-}
-
-// REMOVE ITEM
-function removeItem(id) {
-    cart = cart.filter(p => p.id !== id);
-    displayCart();
-}
-
-// CALCULATE TOTAL
+// Calculate total
 function calculateTotal() {
+
     return cart.reduce(
         (sum, item) => sum + item.price * item.quantity,
         0
     );
+
 }
 
-// DISPLAY CART
-function displayCart() {
+// Display bill items
+function displayBill() {
 
-    const tbody = document.getElementById("cartList");
+    const tbody = document.getElementById("billItems");
 
     tbody.innerHTML = "";
 
-    cart.forEach(item => {
+    cart.forEach((item, index) => {
 
-        tbody.innerHTML += `
-            <tr>
-                <td>${escapeHTML(item.name)}</td>
+        const row = document.createElement("tr");
 
-                <td>${money(item.price)}</td>
+        const values = [
+            index + 1,
+            item.name,
+            "₹" + item.price.toFixed(2),
+            item.quantity,
+            "₹" + (item.price * item.quantity).toFixed(2)
+        ];
 
-                <td>
-                    <div class="qty-control">
-                        <button onclick="updateQuantity(${item.id}, -1)">-</button>
-                        ${item.quantity}
-                        <button onclick="updateQuantity(${item.id}, 1)">+</button>
-                    </div>
-                </td>
+        values.forEach(value => {
+            const td = document.createElement("td");
+            td.textContent = value;
+            row.appendChild(td);
+        });
 
-                <td>${money(item.price * item.quantity)}</td>
+        const action = document.createElement("td");
 
-                <td>
-                    <button class="remove"
-                        onclick="removeItem(${item.id})">X</button>
-                </td>
-            </tr>
-        `;
+        const btn = document.createElement("button");
+
+        btn.textContent = "Remove";
+        btn.className = "delete-btn";
+
+        btn.onclick = () => {
+            cart.splice(index, 1);
+            displayBill();
+        };
+
+        action.appendChild(btn);
+        row.appendChild(action);
+
+        tbody.appendChild(row);
+
     });
 
-    const total = calculateTotal();
-    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-
-    document.getElementById("subtotal").textContent = money(total);
-    document.getElementById("grandTotal").textContent = money(total);
-    document.getElementById("dashboardTotal").textContent = money(total);
-    document.getElementById("cartCount").textContent = count;
-
-    document.getElementById("emptyCart").style.display =
+    document.getElementById("empty").style.display =
         cart.length ? "none" : "block";
+
+    document.getElementById("total").textContent =
+        "₹" + calculateTotal().toFixed(2);
+
 }
 
-// GENERATE AND PRINT BILL
+// Print bill
 function printBill() {
 
-    if (cart.length === 0) {
-        alert("Please add products to the bill");
+    if (!cart.length) {
+        alert("Please add products to bill");
         return;
     }
 
     const total = calculateTotal();
 
-    document.getElementById("invoiceBillNo").textContent = billNumber;
+    const customer =
+        document.getElementById("customer").value.trim() ||
+        "Walk-in Customer";
 
-    document.getElementById("invoiceCustomer").textContent =
-        document.getElementById("customerName").value.trim() || "Walk-in Customer";
+    const date = new Date().toLocaleDateString("en-IN");
 
-    document.getElementById("invoiceDate").textContent =
-        new Date().toLocaleDateString("en-IN");
+    document.getElementById("printBillNo").textContent = billNo;
+    document.getElementById("printCustomer").textContent = customer;
+    document.getElementById("printDate").textContent = date;
 
-    const invoiceItems = document.getElementById("invoiceItems");
+    const printItems = document.getElementById("printItems");
 
-    invoiceItems.innerHTML = "";
+    printItems.innerHTML = "";
 
-    cart.forEach(item => {
+    cart.forEach((item, index) => {
 
         const row = document.createElement("tr");
 
-        [item.name, money(item.price), item.quantity,
-            money(item.price * item.quantity)].forEach(value => {
+        [
+            index + 1,
+            item.name,
+            "₹" + item.price.toFixed(2),
+            item.quantity,
+            "₹" + (item.price * item.quantity).toFixed(2)
+        ].forEach(value => {
 
-            const cell = document.createElement("td");
-            cell.textContent = value;
-            row.appendChild(cell);
+            const td = document.createElement("td");
+            td.textContent = value;
+            row.appendChild(td);
+
         });
 
-        invoiceItems.appendChild(row);
+        printItems.appendChild(row);
+
     });
 
-    document.getElementById("invoiceTotal").textContent = money(total);
+    document.getElementById("printTotal").textContent =
+        "₹" + total.toFixed(2);
 
     window.print();
 
-    // Do not reset the bill here. The user may cancel printing.
 }
 
-// NEW BILL
+// Start new bill
 function newBill() {
 
-    if (cart.length && !confirm("Start a new bill?")) return;
-
-    if (cart.length) {
-        billNumber++;
-        localStorage.setItem("billNumber", billNumber);
+    if (cart.length && !confirm("Start a new bill?")) {
+        return;
     }
 
     cart = [];
+    billNo++;
 
-    document.getElementById("customerName").value = "";
+    document.getElementById("billNumber").textContent = billNo;
+    document.getElementById("customer").value = "";
 
-    document.getElementById("headerBill").textContent =
-        "Bill #" + billNumber;
+    displayBill();
 
-    displayCart();
 }
 
-// INITIAL LOAD
-displayProducts();
-displayCart();
+// Initial setup
+document.getElementById("date").textContent =
+    new Date().toLocaleDateString("en-IN");
 
-document.getElementById("headerBill").textContent =
-    "Bill #" + billNumber;
+loadProducts();
+displayBill();
 
 </script>
 
